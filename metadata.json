@@ -1,0 +1,6 @@
+{
+  "name": "A Little Love Surprise ❤️",
+  "description": "A beautiful little romantic surprise made with love.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

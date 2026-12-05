@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+    --silk-cream: #fff9fa;
+    --silk-blush: #fde7ee;
+    --silk-lavender: #f4ecff;
+    --rose-soft: #fda4af;
+    --rose-mid: #fb7185;
+    --crimson-deep: #be123c;
+    --ink-plum: #381524;
+    --ink-muted: #74495b;
+
+    --cursor-heart-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath fill='%23f43f5e' stroke='%23ffffff' stroke-width='1.6' d='M13 22.8C12.3 22.2 3.2 15.1 3.2 9.1c0-3.3 2.6-5.9 5.9-5.9 1.9 0 3.7.9 4.9 2.4 1.2-1.5 3-2.4 4.9-2.4 3.3 0 5.9 2.6 5.9 5.9 0 6-9.1 13.1-9.8 13.7-.6.5-1.4.5-2 0z' transform='translate(-1 0)'/%3E%3C/svg%3E") 12 12, auto;
+    --cursor-heart-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath fill='%23be123c' stroke='%23fff1f2' stroke-width='1.8' d='M14 24.4C13.2 23.7 3.4 16.1 3.4 9.7c0-3.5 2.8-6.3 6.3-6.3 2 0 4 1 5.3 2.6 1.3-1.6 3.3-2.6 5.3-2.6 3.5 0 6.3 2.8 6.3 6.3 0 6.4-9.8 14-10.6 14.7-.6.5-1.4.5-2 0z' transform='translate(-1 0)'/%3E%3C/svg%3E") 13 13, pointer;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: var(--font-sans);
+    color: var(--ink-plum);
+    background-color: var(--silk-cream);
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: var(--cursor-heart-default);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: var(--cursor-heart-pointer);
+  }
+}
+
+.cursor-pointer {
+  cursor: var(--cursor-heart-pointer);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-body {
+  font-family: var(--font-sans);
+}
+
+/* Blush Silk Ambient Background */
+.blush-silk-canvas {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(253, 164, 175, 0.34) 0%, transparent 45%),
+    radial-gradient(circle at 86% 22%, rgba(233, 213, 255, 0.46) 0%, transparent 44%),
+    radial-gradient(circle at 52% 88%, rgba(251, 113, 133, 0.24) 0%, transparent 50%),
+    linear-gradient(155deg, #fffafb 0%, #fdebf1 52%, #f8eefc 100%);
+}
+
+/* Single-elevation Frosted Glassmorphism Surface */
+.glass-romantic-card {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(251, 113, 133, 0.24);
+  box-shadow:
+    0 24px 60px -18px rgba(190, 18, 60, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+/* Silky Primary Button Shimmer */
+.btn-romantic-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-romantic-glow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  animation: buttonShimmer 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* CSS Heart Shape (pure CSS3 geometry) */
+.css-heart {
+  position: relative;
+  display: inline-block;
+  transform: rotate(-45deg);
+}
+
+.css-heart::before,
+.css-heart::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.css-heart::before {
+  top: -50%;
+  left: 0;
+}
+
+.css-heart::after {
+  top: 0;
+  left: 50%;
+}
+
+/* CSS Rose Bloom */
+.css-rose {
+  position: relative;
+  width: 44px;
+  height: 44px;
+}
+
+.css-rose-petal {
+  position: absolute;
+  inset: 0;
+  border-radius: 62% 38% 58% 42% / 44% 58% 42% 56%;
+  background: linear-gradient(135deg, #fb7185 0%, #be123c 100%);
+  box-shadow: inset 0 2px 6px rgba(255, 241, 242, 0.45);
+}
+
+.css-rose-petal--1 {
+  transform: rotate(0deg) scale(1);
+  opacity: 0.85;
+}
+
+.css-rose-petal--2 {
+  transform: rotate(52deg) scale(0.84);
+  background: linear-gradient(135deg, #fda4af 0%, #e11d48 100%);
+}
+
+.css-rose-petal--3 {
+  transform: rotate(108deg) scale(0.64);
+  background: linear-gradient(135deg, #fecdd3 0%, #be123c 100%);
+}
+
+.css-rose-petal--4 {
+  transform: rotate(165deg) scale(0.42);
+  background: linear-gradient(135deg, #fff1f2 0%, #fb7185 100%);
+}
+
+/* Keyframes */
+@keyframes floatHeartUp {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85) rotate(-45deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.68;
+  }
+  80% {
+    opacity: 0.48;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 18px), -110vh, 0) scale(1.15) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 40px), 110vh, 0) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gentlePulseGlow {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 12px 26px rgba(225, 29, 72, 0.34));
+  }
+  50% {
+    transform: scale(1.07);
+    filter: drop-shadow(0 18px 40px rgba(225, 29, 72, 0.54));
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22) rotate(24deg);
+  }
+}
+
+@keyframes silkDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes buttonShimmer {
+  0%,
+  55% {
+    left: -120%;
+  }
+  100% {
+    left: 160%;
+  }
+}
+
+@keyframes roamLoveParticle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.95) rotate(-45deg);
+    opacity: 0.42;
+  }
+  33% {
+    transform: translate3d(var(--roam-x, 20px), var(--roam-y, -24px), 0) scale(1.12) rotate(-33deg);
+    opacity: 0.72;
+  }
+  66% {
+    transform: translate3d(calc(var(--roam-x, 20px) * -0.6), calc(var(--roam-y, -24px) * 0.5), 0) scale(0.9) rotate(-57deg);
+    opacity: 0.55;
+  }
+}
+
+.animate-roam-love {
+  animation: roamLoveParticle var(--roam-duration, 9s) ease-in-out infinite;
+  animation-delay: var(--roam-delay, 0s);
+}
+
+.animate-float-heart {
+  animation: floatHeartUp var(--duration, 14s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.animate-petal-fall {
+  animation: petalFall var(--petal-duration, 16s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+.animate-pulse-glow {
+  animation: gentlePulseGlow 2.7s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 3.6s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkleTwinkle var(--sparkle-duration, 3.2s) ease-in-out infinite;
+  animation-delay: var(--sparkle-delay, 0s);
+}
+
+.animate-silk-drift {
+  animation: silkDrift 14s ease-in-out infinite;
+}
+
+/* 3D Envelope Perspective */
+.envelope-perspective {
+  perspective: 1200px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  backface-visibility: visible;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-flap--open {
+  transform: rotateX(180deg);
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-roam-love,
+  .animate-float-heart,
+  .animate-petal-fall,
+  .animate-pulse-glow,
+  .animate-float-gentle,
+  .animate-sparkle,
+  .animate-silk-drift,
+  .btn-romantic-glow::after {
+    animation: none !important;
+  }
+
+  .envelope-flap {
+    transition: transform 0.15s linear !important;
+  }
+}
